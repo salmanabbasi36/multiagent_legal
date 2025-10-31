@@ -64,25 +64,40 @@ class LegalBenchEvaluator:
             scores["f1"] = f1_score(labels, predictions, average='macro')
         return scores
 
-        scores = {}
-        if "accuracy" in self.metrics:
-            scores["accuracy"] = accuracy_score(labels, predictions)
-        if "f1" in self.metrics:
-            scores["f1"] = f1_score(labels, predictions, average='macro')
-        return scores
-
     def _extract_choice(self, text: str, num_choices: int) -> str:
         text = text.strip().upper()
         for i in range(num_choices):
             if chr(65 + i) in text[:10]:
                 return chr(65 + i)
         return "A"
+
+    def evaluate_all(self) -> Dict[str, Dict[str, float]]:
         """Evaluate on all configured tasks."""
         results = {}
         for task in self.tasks:
             print(f"Evaluating {task}...")
             results[task] = self.evaluate_task(task)
         return results
+
+    def plot_comparison(self, before_results: Dict[str, Dict[str, float]], after_results: Dict[str, Dict[str, float]], output_dir: str = "runs"):
+        """Plot comparison of results before and after finetuning."""
+        tasks = list(before_results.keys())
+        before_acc = [before_results[t].get("accuracy", 0) for t in tasks]
+        after_acc = [after_results[t].get("accuracy", 0) for t in tasks]
+
+        x = range(len(tasks))
+        plt.figure(figsize=(12, 6))
+        plt.bar(x, before_acc, width=0.4, label='Before Finetuning', align='center')
+        plt.bar([i + 0.4 for i in x], after_acc, width=0.4, label='After Finetuning', align='center')
+        plt.xlabel('LegalBench Tasks')
+        plt.ylabel('Accuracy')
+        plt.title('LegalBench Evaluation Comparison')
+        plt.xticks([i + 0.2 for i in x], tasks, rotation=45, ha='right')
+        plt.legend()
+        plt.tight_layout()
+        os.makedirs(output_dir, exist_ok=True)
+        plt.savefig(f"{output_dir}/legalbench_comparison.png")
+        print(f"Plot saved to {output_dir}/legalbench_comparison.png")
 
     def fine_tune(self, task_name: str, output_dir: str = "models/fine_tuned"):
         """Fine-tune the model on a task using PEFT."""
