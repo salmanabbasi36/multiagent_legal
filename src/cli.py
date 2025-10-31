@@ -9,6 +9,8 @@ from .rag.ingest import ingest_corpus
 from .rag.retriever import RAG
 from .agents.graph import build_graph
 from .fairness.tester import generate_counterfactuals, redact_sensitive
+from .eval.legalbench import LegalBenchEvaluator
+from .eval.plot_results import plot_legalbench_results
 
 app = typer.Typer(add_completion=False)
 
@@ -122,5 +124,32 @@ def ask(
     except (KeyboardInterrupt, EOFError):
         typer.echo("\nBye.")
 
-if __name__ == "__main__":
-    app()
+@app.command()
+def legalbench_eval(
+    cfg_path: str = "configs/default.yaml",
+    output_file: str = "runs/legalbench_results.json",
+):
+    evaluator = LegalBenchEvaluator(cfg_path)
+    results = evaluator.evaluate_all()
+    Path("runs").mkdir(exist_ok=True, parents=True)
+    with open(output_file, "w") as f:
+        json.dump(results, f, indent=2)
+    typer.echo(f"Evaluation complete. Results saved to {output_file}")
+
+@app.command()
+def legalbench_finetune(
+    task: str,
+    cfg_path: str = "configs/default.yaml",
+    output_dir: str = "models/fine_tuned",
+):
+    evaluator = LegalBenchEvaluator(cfg_path)
+    evaluator.fine_tune(task, output_dir)
+    typer.echo(f"Fine-tuning on {task} complete. Model saved to {output_dir}")
+
+@app.command()
+def plot_results(
+    results_file: str = "runs/legalbench_results.json",
+    output_dir: str = "runs/plots",
+):
+    plot_legalbench_results(results_file, output_dir)
+    typer.echo(f"Plots generated in {output_dir}")
