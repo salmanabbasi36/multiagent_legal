@@ -18,7 +18,7 @@ model:
   # If you have a local path, set model_path and leave model_name empty
   model_path: "/home/share/models/modelscope/Llama-2-13b-chat-ms/"
   load_in_4bit: true
-  max_new_tokens: 96
+  max_new_tokens: 512
   temperature: 0.2
 
 agents:
