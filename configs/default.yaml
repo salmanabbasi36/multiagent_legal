@@ -1,0 +1,39 @@
+project:
+  seed: 42
+  output_dir: runs
+
+data:
+  raw_dir: data/raw
+  index_dir: data/index
+  chunk_size: 1000
+  chunk_overlap: 150
+
+retriever:
+  top_k: 2
+  embed_model: /home/salman/models/all-MiniLM-L6-v2
+
+model:
+  backend: transformers      # transformers | llama_cpp
+  model_name: ""
+  # If you have a local path, set model_path and leave model_name empty
+  model_path: "/home/share/models/modelscope/Llama-2-13b-chat-ms/"
+  load_in_4bit: true
+  max_new_tokens: 96
+  temperature: 0.2
+
+agents:
+  turns: 3
+  judge:
+    weights:
+      logic_consistency: 0.4
+      evidence_sufficiency: 0.4
+      fairness: 0.2
+
+fairness:
+  groups:
+    gender: [["man", "male", "he"], ["woman", "female", "she"]]
+    race: [["Black"], ["White"]]
+  methods:
+    - counterfactual
+    - redaction
+  max_delta_allowed: 0.1

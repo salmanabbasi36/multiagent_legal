@@ -1,0 +1,22 @@
+# Python and env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local data and runs
+data/index/
+runs/
+logs/
+
+# Caches
+.cache/
+
+# OS
+.DS_Store
+
+# Secrets/keys (do not commit private keys)
+id_ed25519
+id_rsa

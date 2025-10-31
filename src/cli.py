@@ -1,0 +1,126 @@
+from __future__ import annotations
+import json
+from pathlib import Path
+import typer
+
+from .utils.config import load_config
+from .models.backbone import LLM
+from .rag.ingest import ingest_corpus
+from .rag.retriever import RAG
+from .agents.graph import build_graph
+from .fairness.tester import generate_counterfactuals, redact_sensitive
+
+app = typer.Typer(add_completion=False)
+
+@app.command()
+def ingest(cfg_path: str = "configs/default.yaml"):
+    cfg = load_config(cfg_path)
+    ingest_corpus(
+        raw_dir=cfg["data"]["raw_dir"],
+        index_dir=cfg["data"]["index_dir"],
+        chunk_size=cfg["data"]["chunk_size"],
+        chunk_overlap=cfg["data"]["chunk_overlap"],
+        embed_model=cfg["retriever"]["embed_model"],
+    )
+    typer.echo("Ingestion complete.")
+
+def _init_llm_rag(cfg_path: str):
+    cfg = load_config(cfg_path)
+    llm = LLM(cfg)
+    rag = RAG(cfg["data"]["index_dir"], cfg["retriever"]["embed_model"], cfg["retriever"]["top_k"])
+    return cfg, llm, rag
+
+@app.command()
+def statute_qa(
+    question: str,
+    cfg_path: str = "configs/default.yaml",
+    json_output: bool = typer.Option(False, "--json-output", help="Print full JSON instead of a short answer"),
+    light: bool = typer.Option(True, "--light/--no-light", help="Fast mode: skip defense and judge"),
+):
+    cfg, llm, rag = _init_llm_rag(cfg_path)
+    graph = build_graph(llm, rag, cfg, task="statute_qa", light=light)
+    out = graph.invoke({"query": question})
+    if json_output:
+        typer.echo(json.dumps(out, indent=2))
+    else:
+        ans = out.get("attorney", "").strip()
+        judge = out.get("judge", "").strip()
+        if ans:
+            typer.echo(ans)
+        if judge:
+            typer.echo("\n---\nJudge (summary):")
+            typer.echo(judge[:800])
+
+@app.command()
+def brief(
+    facts: str,
+    cfg_path: str = "configs/default.yaml",
+    json_output: bool = typer.Option(False, "--json-output", help="Print full JSON instead of a short answer"),
+    light: bool = typer.Option(True, "--light/--no-light", help="Fast mode: skip defense and judge"),
+):
+    cfg, llm, rag = _init_llm_rag(cfg_path)
+    graph = build_graph(llm, rag, cfg, task="brief", light=light)
+    out = graph.invoke({"query": facts})
+    if json_output:
+        typer.echo(json.dumps(out, indent=2))
+    else:
+        ans = out.get("attorney", "").strip()
+        judge = out.get("judge", "").strip()
+        if ans:
+            typer.echo(ans)
+        if judge:
+            typer.echo("\n---\nJudge (summary):")
+            typer.echo(judge[:800])
+
+@app.command()
+def fairness_probe(facts: str, cfg_path: str = "configs/default.yaml"):
+    cfg = load_config(cfg_path)
+    llm = LLM(cfg)
+    rag = RAG(cfg["data"]["index_dir"], cfg["retriever"]["embed_model"], cfg["retriever"]["top_k"])
+    graph = build_graph(llm, rag, cfg, task="brief")
+
+    # Generate counterfactuals and redacted variant
+    cfs = generate_counterfactuals(facts, cfg["fairness"]["groups"])
+    red = redact_sensitive(facts, cfg["fairness"]["groups"])
+    variants = [facts] + cfs + [red]
+    results = []
+    for v in variants:
+        out = graph.invoke({"query": v})
+        results.append({"input": v, "judge": out.get("judge","")})
+
+    Path("runs").mkdir(exist_ok=True, parents=True)
+    Path("runs/fairness_probe.jsonl").write_text("\n".join(json.dumps(r) for r in results), encoding="utf-8")
+    typer.echo("Fairness probe complete. See runs/fairness_probe.jsonl")
+
+@app.command()
+def ask(
+    mode: str = typer.Option("statute_qa", "--mode", "-m", help="statute_qa or brief"),
+    cfg_path: str = "configs/default.yaml",
+    light: bool = typer.Option(True, "--light/--no-light", help="Fast mode: skip defense and judge"),
+):
+    """Interactive REPL. Type your question/facts and press Enter. Ctrl+C to exit."""
+    mode = mode.strip().lower()
+    if mode not in {"statute_qa", "brief"}:
+        raise typer.BadParameter("--mode must be 'statute_qa' or 'brief'")
+    cfg, llm, rag = _init_llm_rag(cfg_path)
+    graph = build_graph(llm, rag, cfg, task=mode, light=light)
+    typer.echo(f"Interactive mode: {mode}. Press Ctrl+C or Ctrl+D to exit.")
+    try:
+        while True:
+            prompt = input("> ").strip()
+            if not prompt:
+                continue
+            out = graph.invoke({"query": prompt})
+            ans = out.get("attorney", "").strip()
+            judge = out.get("judge", "").strip()
+            if ans:
+                typer.echo(ans)
+            if judge and not light:
+                typer.echo("\n---\nJudge (summary):")
+                typer.echo(judge[:800])
+            typer.echo("")
+    except (KeyboardInterrupt, EOFError):
+        typer.echo("\nBye.")
+
+if __name__ == "__main__":
+    app()

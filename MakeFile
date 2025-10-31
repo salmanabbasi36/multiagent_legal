@@ -1,0 +1,20 @@
+.PHONY: setup ingest qa brief test
+
+setup:
+    python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+
+ingest:
+    . .venv/bin/activate && python -m src.cli ingest
+
+qa:
+    . .venv/bin/activate && python -m src.cli statute-qa "What is the penalty for trespass?"
+
+brief:
+    . .venv/bin/activate && python -m src.cli brief "A man entered private property after warnings."
+
+test:
+    . .venv/bin/activate && pytest -q
+
+.PHONY: web
+web:
+    . .venv/bin/activate && uvicorn src.web.server:app --host 127.0.0.1 --port 8000
