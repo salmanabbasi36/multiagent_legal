@@ -22,3 +22,4 @@ sentencepiece>=0.2.0
 datasets>=2.20.0
 peft>=0.12.0
 matplotlib>=3.9.0
+seaborn>=0.13.0
