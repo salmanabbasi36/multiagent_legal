@@ -129,6 +129,7 @@ def legalbench_eval(
     cfg_path: str = "configs/default.yaml",
     output_file: str = "runs/legalbench_results.json",
 ):
+    print("Starting LegalBench evaluation...")
     evaluator = LegalBenchEvaluator(cfg_path)
     results = evaluator.evaluate_all()
     Path("runs").mkdir(exist_ok=True, parents=True)
@@ -174,3 +175,22 @@ def legalbench_full(
     # For now, just plot before
     evaluator.plot_comparison(before_results, before_results, results_dir)  # Placeholder
     typer.echo(f"Full pipeline complete. Results in {results_dir}")
+
+@app.command()
+def plot_results(
+    before_file: str = "runs/legalbench_before.json",
+    after_file: str = "runs/legalbench_after.json",
+    output_dir: str = "runs",
+):
+    """Plot comparison of LegalBench results."""
+    import json
+    with open(before_file, "r") as f:
+        before_results = json.load(f)
+    with open(after_file, "r") as f:
+        after_results = json.load(f)
+    evaluator = LegalBenchEvaluator()
+    evaluator.plot_comparison(before_results, after_results, output_dir)
+    typer.echo(f"Plots saved in {output_dir}")
+
+if __name__ == "__main__":
+    app()

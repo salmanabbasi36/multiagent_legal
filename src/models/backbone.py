@@ -82,7 +82,10 @@ class LLM:
 
         if self.cfg["model"].get("backend") == "llama_cpp":
             out = self.llm(prompt=prompt, max_tokens=max_new_tokens, temperature=temperature)
-            return out["choices"][0]["text"].strip()
+            text = out["choices"][0]["text"].strip()
+            # Log token usage for llama_cpp
+            print(f"Token usage: input_tokens={len(self.llm.tokenize(prompt.encode('utf-8')))}, output_tokens={len(self.llm.tokenize(text.encode('utf-8')))}")
+            return text
 
         inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
         input_len = inputs["input_ids"].shape[1]
@@ -98,4 +101,7 @@ class LLM:
                 seq = self.model.generate(**inputs, **gen_kwargs)[0]
         gen_only = seq[input_len:]
         text = self.tokenizer.decode(gen_only, skip_special_tokens=True)
+        # Log token usage
+        output_tokens = len(gen_only)
+        print(f"Token usage: input_tokens={input_len}, output_tokens={output_tokens}, total_tokens={input_len + output_tokens}")
         return text.strip()

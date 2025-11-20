@@ -42,16 +42,6 @@ legalbench:
   data_dir: data/legalbench
   tasks:
     - abercrombie
-    - corporate_lobbying
-    - cuat
-    - function_of_decision_section
-    - international_citizenship_questions
-    - jcrew
-    - learned_hand_formula
-    - privacy_policy_entailment
-    - privacy_policy_qa
-    - proportionality
-    - rule_qa
-    - sara
-    - ucc_v_common_law
-  eval_metrics: ["accuracy", "f1"]
+  eval_metrics:
+    - accuracy
+    - f1

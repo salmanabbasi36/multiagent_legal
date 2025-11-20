@@ -1,0 +1,101 @@
+--2025-10-31 22:26:21--  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在解析主机 huggingface.co (huggingface.co)... 2a03:2880:f127:283:face:b00c:0:25de, 199.59.149.136
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:30:44--  (尝试次数： 2)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:35:07--  (尝试次数： 3)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:39:32--  (尝试次数： 4)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:43:57--  (尝试次数： 5)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:48:24--  (尝试次数： 6)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:52:52--  (尝试次数： 7)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 22:57:19--  (尝试次数： 8)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:01:48--  (尝试次数： 9)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:06:18--  (尝试次数：10)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:10:49--  (尝试次数：11)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:15:19--  (尝试次数：12)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:19:50--  (尝试次数：13)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:24:20--  (尝试次数：14)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:28:50--  (尝试次数：15)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:33:21--  (尝试次数：16)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:37:51--  (尝试次数：17)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:42:21--  (尝试次数：18)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:46:52--  (尝试次数：19)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+重试中。
+
+--2025-10-31 23:51:22--  (尝试次数：20)  https://huggingface.co/datasets/nguha/legalbench/resolve/main/data.tar.gz
+正在连接 huggingface.co (huggingface.co)|2a03:2880:f127:283:face:b00c:0:25de|:443... 失败：连接超时。
+正在连接 huggingface.co (huggingface.co)|199.59.149.136|:443... 失败：连接超时。
+放弃操作。
+
