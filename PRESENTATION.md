@@ -1,9 +1,13 @@
+---
+marp: true
+---
+
 # Multi-Agent Legal Reasoning Project Presentation
 
 ## Slide 1: Title Slide
 **Multi-Agent Legal Reasoning: Integrating LegalBench for Advanced AI Legal Analysis**
 
-- Presented by: GitHub Copilot Assistant
+- Presented by: Salman Khan
 - Date: October 31, 2025
 - Project: Multi-Agent Legal Reasoning with LegalBench Integration
 
@@ -96,16 +100,13 @@
 
 - **Language**: Python 3.13
 - **ML Framework**: PyTorch with Transformers
-- **Quantization**: BitsAndBytes 4-bit quantization
 - **Embeddings**: SentenceTransformers (all-MiniLM-L6-v2)
 - **Vector DB**: FAISS for efficient retrieval
-- **Web Framework**: FastAPI with Uvicorn
-- **CLI**: Typer for command-line interface
+
 
 **Dependencies:**
 - torch, transformers, accelerate
 - langchain, langgraph
-- scikit-learn, pandas, matplotlib, seaborn
 - datasets, peft (for LegalBench)
 
 ---
@@ -118,11 +119,7 @@
 - Tasks range from classification to question-answering
 - Designed to evaluate AI systems on realistic legal problems
 
-**Our Integration:**
-- Local data storage (offline operation)
-- Support for evaluation and fine-tuning
-- LoRA-based parameter-efficient fine-tuning
-- Automated result comparison and visualization
+
 
 ---
 
